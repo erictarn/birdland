@@ -1,31 +1,44 @@
-<h1><a href="/">Welcome to Birdland, a weather report app</a></h1>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h1 class="text-center mb-4"><a href="/" class="text-decoration-none text-dark">Welcome to Birdland, a weather report app</a></h1>
 
-<%= form_with url: weather_index_path, method: :get, local: true do |form| %>
-  <div>
-    <%= form.label :zip, "Enter 5 digit zip code:" %>
-    <%= form.text_field :zip, placeholder: "e.g. 95814", size: 20, maxlength: 5 %>
-  </div>
+      <%= form_with url: weather_index_path, method: :get, local: true, class: "card p-4 shadow-sm mb-4" do |form| %>
+        <div class="mb-3">
+          <%= form.label :zip, "Enter 5 digit zip code:", class: "form-label" %>
+          <%= form.text_field :zip, value: params[:zip], placeholder: "e.g. 95814", maxlength: 5, class: "form-control" %>
+        </div>
 
-  <div>
-    <%= form.submit "Get Weather" %>
-  </div>
-<% end %>
+        <div class="text-center">
+          <%= form.submit "Get Weather", class: "btn btn-primary" %>
+        </div>
+      <% end %>
 
-<% if @error %>
-  <div>
-    <p style="color: red;"><%= @error %></p>
+      <% if @error %>
+        <div class="alert alert-danger">
+          <%= @error %>
+        </div>
+      <% elsif params[:zip].present? %>
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title text-center">Weather for: <%= params[:zip] %></h2>
+            <hr>
+            <p><strong>Current temp:</strong> <%= @weather[:current_temp] %>&deg;F</p>
+            <p><strong>Today's high:</strong> <%= @weather[:todays_high] %>&deg;F</p>
+            <p><strong>Today's low:</strong> <%= @weather[:todays_low] %>&deg;F</p>
+
+            <h5 class="mt-4">Upcoming Forecast</h5>
+            <% @weather[:next_days_temps].each do |ndt| %>
+              <div class="border-start border-primary border-3 ps-3 mb-3">
+                <p class="mb-1"><strong><%= ndt[:date].strftime("%B %d, %Y") %></strong></p>
+                <p class="mb-0">Low: <%= ndt[:min] %>&deg;F | High: <%= ndt[:max] %>&deg;F</p>
+              </div>
+            <% end %>
+
+            <p class="text-muted text-center mt-3 mb-0"><small><%= @weather[:from_cache] ? "Cached data" : "Fresh data" %></small></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
   </div>
-<% elsif params[:zip].present? %>
-  <div>
-    <h2>Weather for: <%= params[:zip] %></h2>
-    <p>Current temp: <%= @weather[:current_temp] %> F</p>
-    <p>Today's high: <%= @weather[:todays_high] %> F</p>
-    <p>Today's low: <%= @weather[:todays_low] %> F</p>
-    <% @weather[:next_days_temps].each do |ndt| %>
-      <p>Forecast for: <%= ndt[:date].strftime("%B %d, %Y") %></p>
-      <p>Low: <%= ndt[:min] %> F</p>
-      <p>High: <%= ndt[:max] %> F</p>
-    <% end %>
-    <p>Cached? <%= @weather[:from_cache] %></p>
-  </div>
-<% end %>
+</div>
