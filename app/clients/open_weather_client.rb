@@ -9,6 +9,8 @@ class OpenWeatherClient
   def call(lat:, lng:)
     @api_response = @client.one_call(lat: lat, lon: lng, units: "imperial")
     self
+  rescue StandardError => e
+    raise "Error calling OpenWeather API: #{e.class} - #{e.message}"
   end
 
   def current_temp
