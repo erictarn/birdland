@@ -3,8 +3,11 @@ a weather report app
 
 ### ZipLatLng
 ActiveRecord model that has the Latitude and Logitude coordinates for a zip code
+
 /db/seeds/zip_lat_lng.csv - Raw data from [US Census](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html)
-/db/migrate/xxxxx_import_zip_lat_lng_data.rb - Imports that data as ZipLatLng ActiveRecord objects
+
+~~/db/migrate/xxxxx_import_zip_lat_lng_data.rb - Imports that data as ZipLatLng ActiveRecord objects~~
+Moved to seed.rb for deployment
 
 ### OpenWeatherClient
 Wraps [Open Weather API](https://openweathermap.org/api), parses and provides convenient methods to access the specific data that's needed, error handling for API call
