@@ -26,6 +26,7 @@ weather - private method guards access to API response
 "Repository" between Controller and OpenWeatherClient to check if weather data for a lat lng coordinate has been cached, calls the API and caches the result for 30 mins if not, returns cache if exists. Currently uses Rails cache which is not "production ready," to do move to redis.
 
 Returns/Caches (only data that's needed for performance):
+````
 {
   current_temp: 22.2,
   todays_low: 11.1,
@@ -33,3 +34,4 @@ Returns/Caches (only data that's needed for performance):
   next_days_temps: [{ date: 2026-01-21 20:00:00 UTC, min: 11.1, max: 22.2 }, { date: 2026-01-21 20:00:00 UTC, min: 33.3, max: 44.4 }, ...],
   from_cache: true/false
 }
+````
